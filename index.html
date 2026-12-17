@@ -3,83 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DIAMOND FF | متجر الجواهر</title>
+<title>Diamond FF | شحن الجواهر</title>
+
+<!-- مكتبة Google Identity Services الرسمية -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 
 <style>
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
-  background: #100b20;
-  color: white;
   font-family: Arial, sans-serif;
+  background: #100b24;
+  color: white;
+  min-height: 100vh;
 }
 
 header {
-  background: #1d1238;
   padding: 20px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #503a75;
+  background: #1c1239;
+  border-bottom: 1px solid #50377c;
 }
 
 .logo {
+  color: #ffd65a;
   font-size: 25px;
   font-weight: bold;
-  color: #ffd76b;
 }
 
-.login {
-  background: #ffdb76;
-  color: #24133d;
-  border: none;
-  padding: 11px 20px;
-  border-radius: 25px;
-  font-weight: bold;
-  cursor: pointer;
+header a {
+  color: white;
+  text-decoration: none;
 }
 
 .hero {
   text-align: center;
-  padding: 65px 15px;
-  background: radial-gradient(circle, #48237c, #100b20 75%);
-}
-
-.hero .icon {
-  font-size: 75px;
-  animation: float 2s infinite alternate;
-}
-
-@keyframes float {
-  to { transform: translateY(-12px); }
+  padding: 55px 15px 35px;
+  background: radial-gradient(circle, #47217b, #100b24 75%);
 }
 
 .hero h1 {
   font-size: 38px;
-  color: #ffda73;
-  margin: 20px 0;
+  color: #ffdc70;
+  margin-bottom: 15px;
 }
 
 .hero p {
-  color: #ddd2f5;
-  line-height: 2;
+  color: #ded5f4;
+  line-height: 1.8;
+}
+
+.diamond {
+  font-size: 65px;
+  margin-bottom: 15px;
 }
 
 .container {
   width: 90%;
-  max-width: 900px;
-  margin: 35px auto;
+  max-width: 850px;
+  margin: 30px auto;
 }
 
-.title {
+.section-title {
   text-align: center;
-  color: #ffdb76;
-  margin-bottom: 25px;
-  font-size: 25px;
+  color: #ffda69;
+  margin: 30px 0 20px;
 }
 
 .packages {
@@ -88,96 +82,127 @@ header {
   gap: 15px;
 }
 
-.card {
-  background: linear-gradient(145deg,#29194b,#1b1232);
+.package {
+  background: #21163e;
   border: 2px solid #49336c;
-  padding: 25px 12px;
-  border-radius: 18px;
+  padding: 22px 10px;
+  border-radius: 15px;
   text-align: center;
   cursor: pointer;
-  transition: .3s;
+  transition: .2s;
 }
 
-.card:hover, .card.active {
-  border-color: #ffdb76;
-  transform: translateY(-5px);
-  box-shadow: 0 5px 25px #ffdb7630;
+.package:hover,
+.package.selected {
+  border-color: #ffdb64;
+  background: #38245c;
+  transform: translateY(-3px);
 }
 
-.card .gem {
-  font-size: 35px;
-  margin-bottom: 12px;
-}
-
-.card h3 {
-  color: #ffdb76;
+.package h3 {
+  color: #ffda69;
   margin-bottom: 10px;
 }
 
-.card p {
-  color: #c9b9e7;
+.package p {
+  color: #ddd;
   font-size: 14px;
 }
 
-.order {
-  background: #21163c;
-  border: 1px solid #49336c;
+form {
+  background: #21163e;
   padding: 25px;
-  border-radius: 20px;
-  margin-top: 45px;
+  border-radius: 18px;
+  margin-top: 25px;
+  border: 1px solid #49336c;
+}
+
+/* تنسيق صندوق تسجيل الدخول عبر Google */
+.google-auth-box {
+  background: #170f30;
+  border: 1px solid #61478b;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.google-auth-box p {
+  color: #ded5f4;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.google-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.google-user-info {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #261947;
+  border: 1px solid #ffda69;
+  color: #ffdc70;
+  font-size: 14px;
+  word-break: break-word;
 }
 
 label {
   display: block;
-  margin: 18px 0 9px;
+  margin: 18px 0 8px;
 }
 
 input {
   width: 100%;
-  padding: 15px;
-  background: #120c26;
-  border: 1px solid #604889;
+  padding: 14px;
+  border: 1px solid #61478b;
+  border-radius: 9px;
+  background: #130d28;
   color: white;
-  border-radius: 10px;
   outline: none;
+  font-size: 15px;
 }
 
 input:focus {
-  border-color: #ffdb76;
+  border-color: #ffda69;
 }
 
-.submit {
+button {
   width: 100%;
-  padding: 16px;
+  padding: 15px;
   border: none;
-  border-radius: 12px;
-  background: linear-gradient(90deg,#ffc94c,#ffed9d);
-  color: #24133d;
+  border-radius: 10px;
+  margin-top: 22px;
+  background: linear-gradient(90deg,#ffcf52,#ffed9a);
+  color: #24143e;
   font-size: 17px;
   font-weight: bold;
-  margin-top: 25px;
   cursor: pointer;
 }
 
-.note {
-  color: #ad9cc9;
-  font-size: 12px;
+.notice {
   text-align: center;
+  color: #b9acd2;
+  font-size: 12px;
+  margin-top: 20px;
   line-height: 1.8;
-  margin-top: 18px;
 }
 
 footer {
   text-align: center;
-  padding: 30px;
-  color: #9887b7;
-  background: #1b1232;
-  margin-top: 50px;
+  padding: 25px;
+  color: #9e8dbd;
+  margin-top: 40px;
 }
 
 @media(max-width:500px) {
   .hero h1 { font-size: 29px; }
   .packages { gap: 10px; }
+  .package { padding: 18px 5px; }
 }
 </style>
 </head>
@@ -186,134 +211,155 @@ footer {
 
 <header>
   <div class="logo">💎 DIAMOND FF</div>
-  <button class="login" onclick="goToOrder()">
-    اطلب الآن
-  </button>
+  <a href="#order">اطلب الآن</a>
 </header>
 
 <section class="hero">
-  <div class="icon">💎</div>
-  <h1>شحن جواهر فري فاير</h1>
+  <div class="diamond">💎</div>
+  <h1>شحن جواهر Free Fire</h1>
   <p>
-    مرحباً بك في DIAMOND FF<br>
-    اختر باقتك المفضلة وأرسل طلبك بسهولة.
+    مرحباً بك في متجر الجواهر<br>
+    اختر باقتك وأرسل طلبك بسهولة!
   </p>
 </section>
 
 <main class="container">
 
-<h2 class="title">✨ باقات الجواهر ✨</h2>
+<h2 class="section-title">💎 اختر باقة الجواهر</h2>
 
 <div class="packages">
 
-  <div class="card" data-name="100 جوهرة">
-    <div class="gem">💎</div>
-    <h3>100 جوهرة</h3>
-    <p>الباقة الأساسية</p>
+  <div class="package" data-package="100 جوهرة">
+    <h3>💎 100 جوهرة</h3>
+    <p>باقة صغيرة</p>
   </div>
 
-  <div class="card" data-name="310 جوهرة">
-    <div class="gem">💎</div>
-    <h3>310 جوهرة</h3>
-    <p>الباقة المتوسطة</p>
+  <div class="package" data-package="310 جوهرة">
+    <h3>💎 310 جوهرة</h3>
+    <p>باقة متوسطة</p>
   </div>
 
-  <div class="card" data-name="520 جوهرة">
-    <div class="gem">💎</div>
-    <h3>520 جوهرة</h3>
-    <p>الباقة المميزة</p>
+  <div class="package" data-package="520 جوهرة">
+    <h3>💎 520 جوهرة</h3>
+    <p>باقة مميزة</p>
   </div>
 
-  <div class="card" data-name="1060 جوهرة">
-    <div class="gem">💎</div>
-    <h3>1060 جوهرة</h3>
-    <p>الباقة الكبيرة</p>
-  </div>
-
-  <div class="card" data-name="2180 جوهرة">
-    <div class="gem">💎</div>
-    <h3>2180 جوهرة</h3>
-    <p>باقة المحترفين</p>
-  </div>
-
-  <div class="card" data-name="5600 جوهرة">
-    <div class="gem">💎</div>
-    <h3>5600 جوهرة</h3>
-    <p>الباقة الضخمة</p>
+  <div class="package" data-package="1060 جوهرة">
+    <h3>💎 1060 جوهرة</h3>
+    <p>باقة كبيرة</p>
   </div>
 
 </div>
+<form id="order">
+  <h2 class="section-title">📦 إرسال طلب الشحن</h2>
 
-<section class="order" id="order">
+  <!-- صندوق زر تسجيل الدخول الرسمي باستخدام Google -->
+  <div class="google-auth-box">
+    <p>يمكنك تعبئة بريدك الإلكتروني تلقائياً عبر تسجيل الدخول الرسمي بحساب Google:</p>
+    <div id="googleButtonDiv" class="google-btn-wrapper"></div>
+    <div id="googleUserEmail" class="google-user-info"></div>
+  </div>
 
-<h2 class="title">📦 طلب شحن الجواهر</h2>
+  <label for="email">البريد الإلكتروني للتواصل</label>
+  <input id="email" type="email"
+         placeholder="example@gmail.com" required>
 
-<form id="orderForm">
-<label>البريد الإلكتروني للتواصل</label>
-<input type="email" id="email"
-placeholder="example@gmail.com" required>
+  <label for="player">معرّف اللاعب (Player ID)</label>
+  <input id="player" type="text"
+         placeholder="أدخل ID اللاعب" required>
 
-<label>معرّف اللاعب Player ID</label>
-<input type="text" id="player"
-placeholder="أدخل معرف اللاعب" required>
+  <label for="selected">الباقة المختارة</label>
+  <input id="selected" type="text"
+         placeholder="اختر باقة من الأعلى"
+         readonly required>
 
-<label>الباقة المختارة</label>
-<input type="text" id="package"
-placeholder="اختر باقة من الأعلى"
-readonly required>
+  <button type="submit">إرسال طلب الشحن 🚀</button>
 
-<button class="submit" type="submit">
-تأكيد طلب الشحن 🚀
-</button>
-
+  <p class="notice">
+    هذا نموذج واجهة أولي. لا يتم حفظ الطلب أو إرساله إلى خادم بعد.
+    لا تدخل كلمة مرور بريدك الإلكتروني أو رموز التحقق.
+  </p>
 </form>
-
-<p class="note">
-لا نطلب كلمة مرور Gmail أو كلمة مرور اللعبة.
-<br>
-هذا الإصدار يعرض واجهة الطلب فقط؛ لم يتم ربط قاعدة بيانات بعد.
-</p>
-
-</section>
 
 </main>
 
 <footer>
-  💎 DIAMOND FF
-  <br><br>
-  متجر شحن الجواهر © 2026
+  DIAMOND FF © 2026
+  <br>
+  جميع الحقوق محفوظة
 </footer>
 
 <script>
+const GOOGLE_CLIENT_ID = "ضع_معرف_العميل_الخاص_بك_هنا";
 
-const cards = document.querySelectorAll(".card");
-const packageInput = document.getElementById("package");
+function decodeJwtPayload(token) {
+  const base64Url = token.split(".")[1];
+  const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+  const jsonPayload = decodeURIComponent(
+    atob(base64)
+      .split("")
+      .map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+      .join("")
+  );
+  return JSON.parse(jsonPayload);
+}
 
-cards.forEach(card => {
-  card.addEventListener("click", () => {
-    cards.forEach(c => c.classList.remove("active"));
-    card.classList.add("active");
-    packageInput.value = card.dataset.name;
+function handleGoogleCredentialResponse(response) {
+  try {
+    const payload = decodeJwtPayload(response.credential);
+    const emailInput = document.getElementById("email");
+    const infoBox = document.getElementById("googleUserEmail");
+
+    if (payload && payload.email) {
+      emailInput.value = payload.email;
+      infoBox.style.display = "block";
+      infoBox.textContent = "تم تسجيل الدخول بالبريد الإلكتروني: " + payload.email;
+    }
+  } catch (err) {
+    console.error("تعذر قراءة بيانات الحساب:", err);
+  }
+}
+
+window.addEventListener("load", () => {
+  if (window.google && google.accounts && google.accounts.id) {
+    google.accounts.id.initialize({
+      client_id: GOOGLE_CLIENT_ID,
+      callback: handleGoogleCredentialResponse
+    });
+
+    google.accounts.id.renderButton(
+      document.getElementById("googleButtonDiv"),
+      {
+        theme: "outline",
+        size: "large",
+        text: "signin_with",
+        locale: "ar"
+      }
+    );
+  }
+});
+
+const packages = document.querySelectorAll(".package");
+const selected = document.getElementById("selected");
+
+packages.forEach(item => {
+  item.addEventListener("click", () => {
+    packages.forEach(p => p.classList.remove("selected"));
+    item.classList.add("selected");
+    selected.value = item.dataset.package;
   });
 });
 
-function goToOrder() {
-  document.getElementById("order").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-document.getElementById("orderForm").addEventListener("submit", function(e) {
+document.getElementById("order").addEventListener("submit", e => {
   e.preventDefault();
 
-  if (!packageInput.value) {
+  if (!selected.value) {
     alert("يرجى اختيار باقة الجواهر أولاً");
     return;
   }
 
-  alert("تم تجهيز طلبك! سيتم تفعيل استقبال الطلبات بعد ربط قاعدة البيانات.");
+  alert("تم تجهيز طلبك بنجاح. سيتم تفعيل إرسال الطلبات بعد ربط قاعدة البيانات.");
 });
-
 </script>
 
 </body>

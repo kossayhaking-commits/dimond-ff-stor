@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIAMOND FF | متجر الجواهر</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #100b20;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #1d1238;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #503a75;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #ffd76b;
+}
+
+.login {
+  background: #ffdb76;
+  color: #24133d;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 15px;
+  background: radial-gradient(circle, #48237c, #100b20 75%);
+}
+
+.hero .icon {
+  font-size: 75px;
+  animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+  to { transform: translateY(-12px); }
+}
+
+.hero h1 {
+  font-size: 38px;
+  color: #ffda73;
+  margin: 20px 0;
+}
+
+.hero p {
+  color: #ddd2f5;
+  line-height: 2;
+}
+
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin: 35px auto;
+}
+
+.title {
+  text-align: center;
+  color: #ffdb76;
+  margin-bottom: 25px;
+  font-size: 25px;
+}
+
+.packages {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: linear-gradient(145deg,#29194b,#1b1232);
+  border: 2px solid #49336c;
+  padding: 25px 12px;
+  border-radius: 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.card:hover, .card.active {
+  border-color: #ffdb76;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 25px #ffdb7630;
+}
+
+.card .gem {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  color: #ffdb76;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #c9b9e7;
+  font-size: 14px;
+}
+
+.order {
+  background: #21163c;
+  border: 1px solid #49336c;
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 45px;
+}
+
+label {
+  display: block;
+  margin: 18px 0 9px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  background: #120c26;
+  border: 1px solid #604889;
+  color: white;
+  border-radius: 10px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #ffdb76;
+}
+
+.submit {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#ffc94c,#ffed9d);
+  color: #24133d;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 25px;
+  cursor: pointer;
+}
+
+.note {
+  color: #ad9cc9;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.8;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #9887b7;
+  background: #1b1232;
+  margin-top: 50px;
+}
+
+@media(max-width:500px) {
+  .hero h1 { font-size: 29px; }
+  .packages { gap: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">💎 DIAMOND FF</div>
+  <button class="login" onclick="goToOrder()">
+    اطلب الآن
+  </button>
+</header>
+
+<section class="hero">
+  <div class="icon">💎</div>
+  <h1>شحن جواهر فري فاير</h1>
+  <p>
+    مرحباً بك في DIAMOND FF<br>
+    اختر باقتك المفضلة وأرسل طلبك بسهولة.
+  </p>
+</section>
+
+<main class="container">
+
+<h2 class="title">✨ باقات الجواهر ✨</h2>
+
+<div class="packages">
+
+  <div class="card" data-name="100 جوهرة">
+    <div class="gem">💎</div>
+    <h3>100 جوهرة</h3>
+    <p>الباقة الأساسية</p>
+  </div>
+
+  <div class="card" data-name="310 جوهرة">
+    <div class="gem">💎</div>
+    <h3>310 جوهرة</h3>
+    <p>الباقة المتوسطة</p>
+  </div>
+
+  <div class="card" data-name="520 جوهرة">
+    <div class="gem">💎</div>
+    <h3>520 جوهرة</h3>
+    <p>الباقة المميزة</p>
+  </div>
+
+  <div class="card" data-name="1060 جوهرة">
+    <div class="gem">💎</div>
+    <h3>1060 جوهرة</h3>
+    <p>الباقة الكبيرة</p>
+  </div>
+
+  <div class="card" data-name="2180 جوهرة">
+    <div class="gem">💎</div>
+    <h3>2180 جوهرة</h3>
+    <p>باقة المحترفين</p>
+  </div>
+
+  <div class="card" data-name="5600 جوهرة">
+    <div class="gem">💎</div>
+    <h3>5600 جوهرة</h3>
+    <p>الباقة الضخمة</p>
+  </div>
+
+</div>
+
+<section class="order" id="order">
+
+<h2 class="title">📦 طلب شحن الجواهر</h2>
+
+<form id="orderForm">
+<label>البريد الإلكتروني للتواصل</label>
+<input type="email" id="email"
+placeholder="example@gmail.com" required>
+
+<label>معرّف اللاعب Player ID</label>
+<input type="text" id="player"
+placeholder="أدخل معرف اللاعب" required>
+
+<label>الباقة المختارة</label>
+<input type="text" id="package"
+placeholder="اختر باقة من الأعلى"
+readonly required>
+
+<button class="submit" type="submit">
+تأكيد طلب الشحن 🚀
+</button>
+
+</form>
+
+<p class="note">
+لا نطلب كلمة مرور Gmail أو كلمة مرور اللعبة.
+<br>
+هذا الإصدار يعرض واجهة الطلب فقط؛ لم يتم ربط قاعدة بيانات بعد.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+  💎 DIAMOND FF
+  <br><br>
+  متجر شحن الجواهر © 2026
+</footer>
+
+<script>
+
+const cards = document.querySelectorAll(".card");
+const packageInput = document.getElementById("package");
+
+cards.forEach(card => {
+  card.addEventListener("click", () => {
+    cards.forEach(c => c.classList.remove("active"));
+    card.classList.add("active");
+    packageInput.value = card.dataset.name;
+  });
+});
+
+function goToOrder() {
+  document.getElementById("order").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (!packageInput.value) {
+    alert("يرجى اختيار باقة الجواهر أولاً");
+    return;
+  }
+
+  alert("تم تجهيز طلبك! سيتم تفعيل استقبال الطلبات بعد ربط قاعدة البيانات.");
+});
+
+</script>
+
+</body>
+</html>
